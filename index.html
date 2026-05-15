@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dad Jokes City</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="kicker">Always expanding • Always groaning</p>
+        <h1>Dad Jokes City</h1>
+        <p class="subtitle">
+          A perfectly sorted city experience with an infinite stream of premium dad jokes.
+        </p>
+        <div class="controls">
+          <label for="sortMode">Sort jokes by</label>
+          <select id="sortMode">
+            <option value="latest">Newest first</option>
+            <option value="shortest">Shortest first</option>
+            <option value="longest">Longest first</option>
+            <option value="alpha">A → Z</option>
+            <option value="reverse-alpha">Z → A</option>
+          </select>
+          <button id="refillBtn" type="button">Top up jokes</button>
+        </div>
+      </div>
+      <div class="skyline" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section class="stats" aria-live="polite">
+        <div class="stat"><span id="totalCount">0</span><small>Total Jokes</small></div>
+        <div class="stat"><span id="avgLength">0</span><small>Average Length</small></div>
+        <div class="stat"><span id="loadedCount">0</span><small>Loaded This Session</small></div>
+      </section>
+
+      <section id="jokesGrid" class="jokes-grid" aria-label="Dad jokes list"></section>
+      <p id="status" class="status">Booting the city...</p>
+      <div id="sentinel" aria-hidden="true"></div>
+    </main>
+
+    <template id="jokeTemplate">
+      <article class="joke-card">
+        <p class="joke-text"></p>
+        <footer>
+          <span class="joke-id"></span>
+          <span class="joke-length"></span>
+        </footer>
+      </article>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
